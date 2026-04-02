@@ -1,0 +1,5 @@
+{
+  "name": "NETAMENTE.ORG",
+  "description": "Universidad práctica para la vida y los negocios. Aprende, ejecuta y crece con oportunidades reales.",
+  "requestFramePermissions": ["geolocation"]
+}

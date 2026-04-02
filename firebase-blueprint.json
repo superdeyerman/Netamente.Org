@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A real-world project or job opportunity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "budget": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "in-progress", "completed"] },
+        "clientName": { "type": "string" },
+        "clientUid": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "budget", "clientUid"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and progress data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "level": { "type": "integer", "description": "1: Aprendizaje, 2: Interacción, 3: Visibilidad, 4: Oferta, 5: Venta" },
+        "points": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "isPremium": { "type": "boolean" },
+        "reputation": { "type": "number", "description": "Average rating from reviews" },
+        "isValidated": { "type": "boolean", "description": "Manual validation status for selling" },
+        "academyStage": { "type": "string", "enum": ["initial", "intermediate", "advanced", "expert"], "description": "Strategic progression stage" },
+        "revenue": { "type": "number", "description": "Total revenue generated" },
+        "businessGrowth": { "type": "number", "description": "Business growth percentage" },
+        "customerCount": { "type": "integer", "description": "Total number of customers" },
+        "goalsCompleted": { "type": "integer", "description": "Number of strategic goals achieved" },
+        "activityLevel": { "type": "number", "description": "Activity score based on platform usage" },
+        "isGraduated": { "type": "boolean", "description": "Whether the user has graduated as a Validated Entrepreneur" },
+        "graduationBadge": { "type": "string", "description": "Title or badge earned upon graduation" },
+        "graduationDate": { "type": "string", "format": "date-time" },
+        "whatsapp": { "type": "string" },
+        "offerDescription": { "type": "string" },
+        "isAvailable": { "type": "boolean" },
+        "location": { "type": "object" },
+        "reviewCount": { "type": "integer" },
+        "salesCount": { "type": "integer" }
+      },
+      "required": ["uid", "displayName", "points", "level"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A learning course in the university.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "points": { "type": "integer" }
+      },
+      "required": ["title", "description", "category"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "A lesson within a course.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "order": { "type": "integer" }
+      },
+      "required": ["title", "content", "order"]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "A task that resets daily.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "points": { "type": "integer" },
+        "category": { "type": "string" }
+      },
+      "required": ["title", "points"]
+    },
+    "Fair": {
+      "title": "Fair",
+      "description": "A physical fair or event.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "location": { "type": "object" },
+        "date": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" }
+      },
+      "required": ["name", "location", "date"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "An entrepreneur's business profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "logo": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "reputation": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "location": { "type": "string" },
+        "isAvailableToday": { "type": "boolean" },
+        "isSellingAtFair": { "type": "boolean" }
+      },
+      "required": ["name", "ownerUid", "category"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product or service offered by a business.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["name", "price"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A review for a business.",
+      "type": "object",
+      "properties": {
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rating", "authorUid"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A community post.",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "image": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "likes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["content", "authorUid"]
+    },
+    "PublicSpace": {
+      "title": "PublicSpace",
+      "description": "A useful location for entrepreneurs.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["coworking", "fair", "supply", "admin"] },
+        "location": { "type": "object" },
+        "description": { "type": "string" }
+      },
+      "required": ["name", "type", "location"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "A support ticket.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "description", "userId"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "User membership details.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["free", "premium"] },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "businessId", "items", "total"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A financial transaction.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["credit", "debit"] },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "type"]
+    },
+    "SellerVerification": {
+      "title": "SellerVerification",
+      "description": "Verification requests for sellers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "required": ["userId", "status"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "A live shopping stream.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "title": { "type": "string" },
+        "viewerCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "featuredProductId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "title", "status"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct message between users.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/courses/{courseId}": { "schema": "Course", "description": "University courses" },
+    "/courses/{courseId}/lessons/{lessonId}": { "schema": "Lesson", "description": "Course lessons" },
+    "/dailyTasks/{taskId}": { "schema": "DailyTask", "description": "Global daily tasks" },
+    "/users/{uid}/completedTasks/{taskId}": { "schema": "object", "description": "User task completion" },
+    "/fairs/{fairId}": { "schema": "Fair", "description": "Opportunities map" },
+    "/businesses/{businessId}": { "schema": "Business", "description": "Entrepreneur businesses" },
+    "/businesses/{businessId}/products/{productId}": { "schema": "Product", "description": "Business products" },
+    "/businesses/{businessId}/reviews/{reviewId}": { "schema": "Review", "description": "Business reviews" },
+    "/posts/{postId}": { "schema": "Post", "description": "Community feed" },
+    "/public_spaces/{spaceId}": { "schema": "PublicSpace", "description": "Useful locations" },
+    "/tickets/{ticketId}": { "schema": "Ticket", "description": "Support tickets" },
+    "/memberships/{uid}": { "schema": "Membership", "description": "User benefits" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Customer orders" },
+    "/transactions/{transactionId}": { "schema": "Transaction", "description": "Financial transactions" },
+    "/seller_verifications/{verificationId}": { "schema": "SellerVerification", "description": "Seller verification requests" },
+    "/live_streams/{streamId}": { "schema": "LiveStream", "description": "Live shopping streams" },
+    "/messages/{messageId}": { "schema": "Message", "description": "Direct messages" },
+    "/projects/{projectId}": { "schema": "Project", "description": "Real-world projects and job opportunities" }
+  }
+}
